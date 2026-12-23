@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Story by Strangers – Project Documentation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#overview">A Story by Strangers</a>
+    <nav aria-label="Page sections">
+      <a href="#overview">Overview</a>
+      <a href="#development">Development</a>
+      <a href="#technical">Technical</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- OVERVIEW -->
+    <section id="overview" class="section overview" aria-labelledby="overview-title">
+      <div class="intro">
+        <div>
+          <h1 id="overview-title">A Story by Strangers</h1>
+          <p class="byline">Muhab Zahid</p>
+        </div>
+        <p class="lead">A public story that anyone can continue, one word at a time.</p>
+      </div>
+      <div class="overview-detail">
+        <div class="description">
+          <h2>Overview</h2>
+          <p>A Story by Strangers is a website where people work together to write an ongoing story. Each person only adds one word, so nobody knows where the story will end up.</p>
+          <p>When someone opens the website, they can read what other people have written and choose the next word. If they are stuck, they can shake their phone to get eight random word suggestions.</p>
+          <p>Everyone contributes to the same story, even if they are using different phones or are in different places. I wanted each word to leave something behind for the next person to build on.</p>
+          <!-- Replace span with <a class="action" href="YOUR_WORKING_PROJECT_URL">Try the project</a> -->
+          <a class="action" href="https://mubzi4772.github.io/strangers-story/" target="_blank" rel="noopener">
+            Try the project
+          </a>
+          <p class="small">Open the website on your phone using the link. Invite a few other people to join on their own phones, or add a word for someone who visits later. Motion access is optional.</p>
+        </div>
+      </div>
+
+      <div class="gallery" aria-label="Project media">
+        <figure>
+          <div class="visual secondary"><img src="./assets/interface.png" alt="Illustration: Current phone interface"></div>
+          <figcaption >The main story and one-word input.</figcaption>
+        </figure>
+        <figure>
+          <div class="visual secondary"><img src="./assets/suggestions.png" alt="Illustration: Shake suggestions on the phone"></div>
+          <figcaption >Random word suggestions appear after shaking the phone.</figcaption>
+        </figure>
+        <figure>
+          <div class="visual secondary"><img src="./assets/shared-story.png" alt="Illustration: Shared story on multiple phones"></div>
+          <figcaption >The same story can be accessed on multiple devices.</figcaption>
+        </figure>
+        <figure>
+          <div class="visual secondary"><img src="./assets/qr-setup.png" alt="Illustration: Physical QR setup"></div>
+          <figcaption >The QR code provides a way to enter the experience.</figcaption>
+        </figure>
+      </div>
+      <p class="small">Conceptual illustrations of the project interface and interactions.</p>
+    </section>
+
+    <!-- DEVELOPMENT -->
+    <section id="development" class="section" aria-labelledby="development-title">
+      <div class="section-heading"><h2 id="development-title">Development</h2></div>
+      <article class="iteration">
+        <div class="iteration-copy">
+          <span class="version">V1</span>
+          <h3>First version</h3>
+          <p>The first version was a simple website that started with the word “Once.” People could add one word at a time, but the story was only saved on the browser they were using.</p>
+          <p>This version helped me test the basic idea before adding a server. I wanted to make the story something that people could share instead of having a separate version on each phone.</p>
+        </div>
+      </article>
+      <article class="iteration">
+        <div class="iteration-copy">
+          <span class="version">V2</span>
+          <h3>First playtest</h3>
+          <p>During the first playtest, I focused on whether people could understand the one-word rule and whether the idea was interesting enough to keep playing.</p>
+          <p>The main idea worked well, but some feedback suggested improving the interface and adding more interactivity. This led me to look at ways to help people come up with words and make the site easier to use.</p>
+        </div>
+      </article>
+      <article class="iteration">
+        <div class="iteration-copy">
+          <span class="version">V3</span>
+          <h3>Second playtest</h3>
+          <p>For the second test, the focus was on the shared story and the added interactions. The website included random word suggestions that people could access by shaking their phones.</p>
+          <p>The second test went well overall, but the interface and interactivity were still areas I wanted to improve. I decided to keep the main idea and focus on making the experience clearer and more reliable.</p>
+        </div>
+      </article>
+      <article class="iteration">
+        <div class="iteration-copy">
+          <span class="version">Final</span>
+          <h3>Final version</h3>
+          <p>The final version connects the website to a shared server, so words added on one phone can appear on another. I kept the shake suggestions and added a filter to block common slurs and stronger swear words.</p>
+          <p>I learned that even a small action can connect people when it changes something that everyone can see. The one-word rule stayed the same throughout the project.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- TECHNICAL -->
+    <section id="technical" class="section" aria-labelledby="technical-title">
+      <div class="section-heading"><h2 id="technical-title">Technical</h2></div>
+      <figure class="system" aria-labelledby="diagram-title">
+        <h3 id="diagram-title">System diagram</h3>
+        <div class="deployment">
+          <div class="node"><strong>GitHub</strong><span>HTML, CSS, JavaScript, server.js</span></div>
+          <div class="connector"><span>Deploys code</span><b aria-hidden="true">→</b></div>
+          <div class="node"><strong>Render</strong><span>Node.js + Express server</span></div>
+        </div>
+        <div class="diagram-main">
+          <div class="phones">
+            <div class="node"><strong>Phone A</strong><span>Browser</span></div>
+            <div class="node"><strong>Phone B</strong><span>Browser</span></div>
+            <div class="node"><strong>Phone C / D</strong><span>Browser</span></div>
+          </div>
+          <div class="connector"><span>Submit word<br>Read story</span><b aria-hidden="true">⇄</b></div>
+          <div class="node server-node"><strong>Server API</strong><span>POST /api/words<br>GET /api/story</span><span class="inner">One-word validation + blacklist</span></div>
+          <div class="connector"><span>Save / load</span><b aria-hidden="true">⇄</b></div>
+          <div class="node"><strong>story.json</strong><span>Shared story file</span></div>
+        </div>
+        <div class="diagram-note">Browser refresh: every 2.5 seconds. Shake suggestions run on each phone.</div>
+        <figcaption class="small">When someone submits a word, the server checks it and saves it to the shared story file. Other phones check for updates every 2.5 seconds. The free server can lose the saved story when it restarts, so the current version does not guarantee permanent storage.</figcaption>
+      </figure>
+      <div class="technical-details">
+        <div>
+          <h3>How it works</h3>
+          <p>The website uses HTML for its layout, CSS for its appearance and JavaScript for the interaction. JavaScript sends words to a Node.js server using Express. The server checks submissions and updates the shared story. GitHub stores the project code, while Render hosts the website and runs the server.</p>
+          <!-- Replace span with <a class="action" href="YOUR_GITHUB_REPO_URL">View the project code on GitHub</a> -->
+          <a class="action" href="https://github.com/Mubzi4772/strangers-story" target="_blank" rel="noopener">
+            View the project code
+          </a>
+        </div>
+        <div>
+          <h3>Tools and methods</h3>
+          <ul class="tools">
+            <li>VS Code</li><li>HTML + CSS</li><li>JavaScript</li><li>Node.js + Express</li><li>GitHub + Render</li>
+          </ul>
+          <p>I used VS Code to work on the website and GitHub to keep track of the different versions. My code was a combination of my own work and AI assistance. I used AI to help with the server, word filtering and connecting the new features to the existing code. I focused on keeping the interface simple while making the interaction work on different phones.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><span>A Story by Strangers</span><span>Muhab Zahid · OCAD University · 2026</span></footer>
+</body>
+</html>
